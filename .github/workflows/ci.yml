@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -19,9 +19,13 @@ jobs:
           java-version: "17"
       - name: Run self-tests
         run: |
-          chmod +x test.sh
+          chmod +x test.sh build.sh
           ./test.sh
-      - name: Compile application
-        run: |
-          mkdir -p build
-          javac -encoding UTF-8 -d build src/main/java/com/fintrack/*.java
+      - name: Build executable JAR
+        run: ./build.sh
+      - name: Upload application JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintrack-pro-jar
+          path: build/fintrack-pro.jar
+          if-no-files-found: error
