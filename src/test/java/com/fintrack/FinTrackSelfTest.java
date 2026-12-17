@@ -18,7 +18,7 @@ public final class FinTrackSelfTest {
         Transaction salary = Transaction.create(LocalDate.of(2026, 12, 1),
             TransactionType.INCOME, "Salary", "December salary", 5000.00);
         Transaction lunch = Transaction.create(LocalDate.of(2026, 12, 2),
-            TransactionType.EXPENSE, "Food, Drinks", "Lunch with \\"the team\\"", 45.50);
+            TransactionType.EXPENSE, "Food, Drinks", "Lunch with \"the team\"", 45.50);
         Transaction rent = Transaction.create(LocalDate.of(2026, 11, 28),
             TransactionType.EXPENSE, "Housing", "November rent", 1200.00);
 
@@ -42,7 +42,7 @@ public final class FinTrackSelfTest {
             .filter(t -> t.getId().equals(lunch.getId())).findFirst().orElseThrow();
         check("CSV preserves commas and quotes",
             restoredLunch.getCategory().equals("Food, Drinks")
-                && restoredLunch.getDescription().equals("Lunch with \\"the team\\""));
+                && restoredLunch.getDescription().equals("Lunch with \"the team\""));
 
         Transaction revisedLunch = restoredLunch.withValues(
             restoredLunch.getDate(), restoredLunch.getType(),
