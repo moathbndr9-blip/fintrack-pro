@@ -3,63 +3,93 @@
 A desktop personal-finance tracker built with **Java 17** and **Swing**.
 
 ## Features
-- Add income and expense transactions
+
+- Record income and expenses with a date, category, description, and amount
 - Edit and delete transactions
-- Filter transactions by type and search description/category
-- Monthly budget with overspending warning
-- Dashboard totals: income, expenses, balance
-- CSV persistence (data remains after closing the app)
-- Export transactions to CSV
-- Monthly budget settings persist between sessions
-- Basic automated self-test
+- Search by category or description
+- Filter transactions by type
+- View monthly income, expenses, and net balance
+- Set a monthly spending budget and see remaining or exceeded budget
+- Persist transactions and budget settings between sessions
+- Export transactions to a CSV file
+- Validate transaction dates and positive amounts
 
 ## Requirements
+
 - JDK 17 or newer
+- Windows, macOS, or Linux with a graphical desktop environment
 
-## Run (Windows / macOS / Linux)
-From the project root:
+## Run the application
 
-```bash
-javac -d out src/main/java/com/fintrack/*.java
-java -cp out com.fintrack.FinTrackApp
-```
-
-Or use the included `run.sh` on macOS/Linux:
+### macOS / Linux
 
 ```bash
 chmod +x run.sh
 ./run.sh
 ```
 
-On Windows, run `run.bat`.
+Or compile and launch manually:
 
-## Run the self-test
 ```bash
-javac -d out src/main/java/com/fintrack/*.java src/test/java/com/fintrack/*.java
-java -cp out com.fintrack.FinTrackSelfTest
+mkdir -p out
+javac -encoding UTF-8 -d out src/main/java/com/fintrack/*.java
+java -cp out com.fintrack.FinTrackApp
 ```
 
+### Windows
+
+Double-click `run.bat` or run it from Command Prompt.
+
+## Run automated tests
+
+### macOS / Linux
+
+```bash
+chmod +x test.sh
+./test.sh
+```
+
+### Windows
+
+Run `test.bat` from Command Prompt.
+
+The self-test checks monthly totals, balance calculation, search and filters, CSV persistence (including commas and quotes), budget persistence, transaction updates/deletion, and invalid values.
+
 ## Data storage
-The app stores data in `~/.fintrack-pro/transactions.csv` and the monthly budget in
-`~/.fintrack-pro/settings.properties`. This keeps user data outside the source folder.
+
+The application stores data locally in:
+
+- `~/.fintrack-pro/transactions.csv` — transactions
+- `~/.fintrack-pro/settings.properties` — monthly budget
+
+The data folder is outside the source repository, so rebuilding or updating the app does not overwrite personal records.
 
 ## Project structure
+
 ```text
 FinTrack-Pro/
-├── src/main/java/com/fintrack/
-│   ├── FinTrackApp.java
-│   ├── FinanceService.java
-│   ├── Transaction.java
-│   ├── TransactionType.java
-│   └── CsvRepository.java
-├── src/test/java/com/fintrack/
-│   └── FinTrackSelfTest.java
+├── .github/workflows/ci.yml
+├── src/
+│   ├── main/java/com/fintrack/
+│   │   ├── FinTrackApp.java
+│   │   ├── FinanceService.java
+│   │   ├── Transaction.java
+│   │   ├── TransactionType.java
+│   │   └── CsvRepository.java
+│   └── test/java/com/fintrack/
+│       └── FinTrackSelfTest.java
 ├── run.sh
 ├── run.bat
+├── test.sh
+├── test.bat
 ├── .gitignore
 └── README.md
 ```
 
-## Notes
-This is a learning/demo application, not a banking product. It does not connect to banks
-or process payments.
+## Continuous integration
+
+GitHub Actions runs the self-tests and compiles the application on pushes and pull requests to `main`.
+
+## Limitations
+
+This is a local learning/demo application. It does not connect to banks, process payments, or encrypt the local CSV data. It currently uses CSV files rather than a relational database.
