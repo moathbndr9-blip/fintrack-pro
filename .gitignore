@@ -1,6 +1,8 @@
 out/
+build/
 target/
 *.class
+*.jar
 .DS_Store
 .idea/
 .vscode/
