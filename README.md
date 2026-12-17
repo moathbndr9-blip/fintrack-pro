@@ -28,17 +28,23 @@ chmod +x run.sh
 ./run.sh
 ```
 
-Or compile and launch manually:
+### Windows
+
+Double-click `run.bat` or run it from Command Prompt.
+
+## Build an executable JAR
+
+### macOS / Linux
 
 ```bash
-mkdir -p out
-javac -encoding UTF-8 -d out src/main/java/com/fintrack/*.java
-java -cp out com.fintrack.FinTrackApp
+chmod +x build.sh
+./build.sh
+java -jar build/fintrack-pro.jar
 ```
 
 ### Windows
 
-Double-click `run.bat` or run it from Command Prompt.
+Run `build.bat`, then launch `build\fintrack-pro.jar` with Java 17 or newer.
 
 ## Run automated tests
 
@@ -80,6 +86,8 @@ FinTrack-Pro/
 │       └── FinTrackSelfTest.java
 ├── run.sh
 ├── run.bat
+├── build.sh
+├── build.bat
 ├── test.sh
 ├── test.bat
 ├── .gitignore
@@ -88,7 +96,7 @@ FinTrack-Pro/
 
 ## Continuous integration
 
-GitHub Actions runs the self-tests and compiles the application on pushes and pull requests to `main`.
+GitHub Actions runs the self-tests, builds the executable JAR, and uploads it as a workflow artifact on pushes and pull requests to `main`.
 
 ## Limitations
 
